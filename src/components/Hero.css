@@ -1,0 +1,553 @@
+
+/* ================================
+   HERO SECTION
+================================ */
+
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 40px 5%;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      circle at 15% 45%,
+      rgba(var(--accent-rgba), 0.16),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(var(--accent-secondary-rgba), 0.14),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(var(--bg-rgba), 1),
+      rgba(var(--surface-rgba), 1),
+      rgba(var(--bg-rgba), 1)
+    );
+}
+
+/* ================================
+   MAIN LAYOUT
+================================ */
+
+.hero-content {
+  width: 100%;
+  max-width: 1250px;
+  min-height: 650px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* ================================
+   LEFT SIDE CONTENT
+================================ */
+
+.hero-text {
+  padding: 35px 20px 35px 10px;
+
+  text-align: left;
+
+  animation: textReveal 1s ease forwards;
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ================================
+   GREETING
+================================ */
+
+.hero-greeting {
+  display: inline-block;
+
+  color: var(--accent);
+
+  font-size: 0.82rem;
+  font-weight: 800;
+
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+/* ================================
+   NAME
+================================ */
+
+.hero-text h1 {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+
+  line-height: 1.12;
+  font-weight: 800;
+
+  margin: 0 0 20px;
+
+  color: var(--text-main);
+}
+
+.hero-text h1 span {
+  display: block;
+
+  background: linear-gradient(
+    90deg,
+    #ff2d95,
+    #d946ef,
+    #8b5cf6
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================================
+   ANIMATED ROLE
+================================ */
+
+.hero-role {
+  min-height: 42px;
+
+  display: flex;
+  align-items: center;
+
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+
+  color: var(--accent);
+}
+
+.role-animation {
+  animation: roleReveal 0.5s ease;
+}
+
+@keyframes roleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.role-cursor {
+  margin-left: 5px;
+  animation: cursorBlink 0.7s infinite;
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ================================
+   DESCRIPTION
+================================ */
+
+.hero-description {
+  max-width: 500px;
+
+  margin: 20px 0 28px;
+
+  color: var(--text-muted);
+
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.hero-cta,
+.hero-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 13px 25px;
+
+  border-radius: 999px;
+
+  text-decoration: none;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  transition: all 0.3s ease;
+}
+
+.hero-cta {
+  color: white;
+
+  background: linear-gradient(
+    90deg,
+    #ff2d95,
+    #a855f7
+  );
+
+  box-shadow:
+    0 8px 25px rgba(255, 45, 149, 0.25);
+}
+
+.hero-cta:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 12px 30px rgba(255, 45, 149, 0.4);
+}
+
+.hero-contact {
+  color: var(--accent);
+
+  border: 1px solid var(--accent);
+  background: transparent;
+}
+
+.hero-contact:hover {
+  color: white;
+  background: var(--accent);
+
+  transform: translateY(-4px);
+}
+
+/* ================================
+   SKILLS TEXT
+================================ */
+
+.hero-social-text {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 22px;
+  margin-top: 35px;
+
+  color: var(--text-muted);
+
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero-social-text span {
+  position: relative;
+}
+
+.hero-social-text span:not(:last-child)::after {
+  content: "";
+
+  width: 5px;
+  height: 5px;
+
+  background: var(--accent);
+  border-radius: 50%;
+
+  position: absolute;
+
+  right: -14px;
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+/* ================================
+   RIGHT SIDE IMAGE
+================================ */
+
+.hero-image-container {
+  position: relative;
+
+  width: 100%;
+  height: 650px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+
+  animation: imageReveal 1.2s ease forwards;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  border: none;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+
+  background: transparent;
+
+  -webkit-mask-image: linear-gradient(
+    to left,
+    black 60%,
+    rgba(0, 0, 0, 0.85) 78%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to left,
+    black 60%,
+    rgba(0, 0, 0, 0.85) 78%,
+    transparent 100%
+  );
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@keyframes imageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+   AVAILABLE BADGE
+================================ */
+
+.available-badge {
+  position: absolute;
+
+  top: 12%;
+  right: 5%;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 11px 15px;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  border: 1px solid rgba(217, 70, 239, 0.2);
+  border-radius: 15px;
+
+  box-shadow:
+    0 6px 20px rgba(217, 70, 239, 0.15);
+
+  z-index: 3;
+
+  animation: badgeFloat 3s ease-in-out infinite;
+}
+
+.available-dot {
+  width: 10px;
+  height: 10px;
+
+  min-width: 10px;
+
+  background: #ec4899;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 9px rgba(236, 72, 153, 0.5);
+}
+
+.available-text strong {
+  display: block;
+
+  color: #b832a5;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.8px;
+}
+
+.available-text small {
+  display: block;
+
+  color: #777080;
+
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+@keyframes badgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ================================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+  .hero-content {
+    grid-template-columns: 1fr 1fr;
+    min-height: 550px;
+    gap: 15px;
+  }
+
+  .hero-image-container {
+    height: 550px;
+  }
+
+  .hero-text {
+    padding-left: 0;
+  }
+
+  .hero-text h1 {
+    font-size: 3rem;
+  }
+
+  .available-badge {
+    right: 2%;
+  }
+}
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 650px) {
+  .hero-section {
+    min-height: auto;
+    padding: 35px 18px 65px;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 0;
+    text-align: center;
+  }
+
+  .hero-image-container {
+    height: 380px;
+    max-width: 390px;
+    margin: 0 auto;
+    order: 1;
+  }
+
+  .hero-text {
+    padding: 0 5px;
+    margin-top: 10px;
+    order: 2;
+    text-align: center;
+  }
+
+  .hero-image {
+    object-position: center bottom;
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      black 65%,
+      transparent 100%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      black 65%,
+      transparent 100%
+    );
+  }
+
+  .available-badge {
+    top: 8%;
+    right: 2%;
+  }
+
+  .hero-greeting {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-role {
+    justify-content: center;
+    font-size: 1.35rem;
+  }
+
+  .hero-description {
+    margin: 18px auto 25px;
+    font-size: 0.95rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-social-text {
+    justify-content: center;
+    gap: 20px;
+
+    margin-top: 28px;
+
+    font-size: 0.78rem;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .hero-image-container {
+    height: 320px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.1rem;
+  }
+
+  .hero-cta,
+  .hero-contact {
+    padding: 11px 17px;
+    font-size: 0.85rem;
+  }
+}

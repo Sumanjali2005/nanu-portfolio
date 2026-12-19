@@ -1,0 +1,187 @@
+.about-section {
+  padding: 28px 10% 18px;
+  position: relative;
+}
+
+.about-container {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 34px;
+  align-items: flex-start;
+}
+
+.about-left,
+.education-section {
+  position: relative;
+}
+
+.about-left h2,
+.education-section h2 {
+  margin: 0 0 20px;
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  background: transparent;
+  -webkit-text-fill-color: initial;
+}
+
+.about-card {
+  background: linear-gradient(135deg, rgba(var(--surface-rgba), 0.92), rgba(var(--surface-rgba), 0.8));
+  color: var(--text);
+  padding: 26px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(var(--accent-rgba), 0.22);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgba), 0.12), 0 10px 30px rgba(0, 0, 0, 0.12);
+  margin-bottom: 22px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-card p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 18px;
+  font-size: 1.06rem;
+  letter-spacing: 0.01em;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
+
+.strengths,
+.soft-skills {
+  margin-top: 30px;
+}
+
+.small-title {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18rem;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.strengths h3,
+.soft-skills h3 {
+  margin: 0 0 18px;
+  font-size: clamp(1.9rem, 2vw, 2.8rem);
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.skill-list,
+.soft-skill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.skill-item,
+.soft-skill-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--accent-rgba), 0.2);
+  background: linear-gradient(135deg, rgba(var(--surface-rgba), 0.96), rgba(var(--surface-rgba), 0.8));
+  color: var(--text);
+  font-weight: 600;
+  overflow: visible;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.skill-item:hover,
+.soft-skill-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--accent-rgba), 0.8);
+  background: linear-gradient(135deg, rgba(var(--accent-rgba), 0.08), rgba(var(--surface-rgba), 0.96));
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgba), 0.18), 0 12px 30px rgba(var(--accent-rgba), 0.15);
+}
+
+.skill-item > *,
+.soft-skill-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+.skill-name {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.skill-item::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%) translateY(8px);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(var(--accent-rgba), 0.2), rgba(var(--accent-secondary-rgba), 0.18));
+  border: 1px solid rgba(var(--accent-rgba), 0.4);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.skill-item:hover::after {
+  content: attr(data-percentage) "%";
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.soft-skill-item {
+  min-width: 130px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 56px 6% 72px;
+  }
+
+  .about-left h2,
+  .education-section h2 {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+  }
+
+  .about-card {
+    padding: 22px 18px;
+  }
+
+  .skill-list,
+  .soft-skill-grid {
+    gap: 12px;
+  }
+
+  .skill-item,
+  .soft-skill-item {
+    width: 100%;
+    justify-content: center;
+  }
+}

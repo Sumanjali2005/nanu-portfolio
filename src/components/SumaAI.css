@@ -1,0 +1,254 @@
+
+.suma-ai-container {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 99999;
+  font-family: inherit;
+}
+
+.suma-chat-toggle {
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ec4899, #9333ea);
+  color: #ffffff;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(147, 51, 234, 0.4);
+  transition: all 0.3s ease;
+}
+
+.suma-chat-toggle:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(147, 51, 234, 0.5);
+}
+
+.suma-chat-window {
+  position: absolute;
+  right: 0;
+  bottom: 82px;
+  width: 370px;
+  height: 510px;
+  max-height: calc(100dvh - 120px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.2);
+  animation: sumaOpen 0.3s ease;
+}
+
+@keyframes sumaOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.suma-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  color: white;
+  background: linear-gradient(135deg, #ec4899, #9333ea);
+}
+
+.suma-avatar {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 25px;
+}
+
+.suma-header-info {
+  flex: 1;
+}
+
+.suma-header-info h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.suma-header-info span {
+  font-size: 11px;
+}
+
+.suma-online-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #86efac;
+}
+
+.suma-close {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 29px;
+  cursor: pointer;
+}
+
+.suma-chat-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  overflow-y: auto;
+  padding: 18px;
+  background: var(--surface, #ffffff);
+}
+
+.suma-message {
+  max-width: 85%;
+  padding: 12px 15px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.suma-message.assistant {
+  align-self: flex-start;
+  color: var(--text, #333333);
+  background: rgba(168, 85, 247, 0.1);
+  border-bottom-left-radius: 5px;
+}
+
+.suma-message.user {
+  align-self: flex-end;
+  color: white;
+  background: linear-gradient(135deg, #ec4899, #9333ea);
+  border-bottom-right-radius: 5px;
+}
+
+.suma-typing {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.suma-chat-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  border-top: 1px solid rgba(168, 85, 247, 0.15);
+  background: var(--surface, #ffffff);
+}
+
+.suma-chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 15px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 25px;
+  outline: none;
+  background: transparent;
+  color: var(--text, #333333);
+  font-size: 13px;
+}
+
+.suma-chat-input input:focus {
+  border-color: #c026d3;
+}
+
+.suma-chat-input input::placeholder {
+  color: var(--text-muted, #888888);
+}
+
+.suma-chat-input button {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg, #ec4899, #9333ea);
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.suma-chat-input button:hover {
+  transform: scale(1.08);
+}
+
+.suma-chat-input button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.suma-footer {
+  padding: 8px;
+  text-align: center;
+  color: var(--text-muted, #888888);
+  background: var(--surface, #ffffff);
+  font-size: 10px;
+}
+
+@media (max-width: 480px) {
+  .suma-ai-container {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .suma-chat-window {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 85px;
+    width: auto;
+    height: min(510px, calc(100dvh - 110px));
+  }
+}
+.suma-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #fce7f3;
+}
+
+.suma-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.suma-chat-toggle {
+  overflow: hidden;
+}
+
+.suma-chat-toggle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.suma-chat-toggle:has(img) {
+  padding: 0;
+  border-radius: 50%;
+  background: #fce7f3;
+  border: 2px solid #f0a6dc;
+}

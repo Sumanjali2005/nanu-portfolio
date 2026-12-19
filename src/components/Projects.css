@@ -1,0 +1,107 @@
+
+.projects-section {
+  width: 100%;
+  padding: 80px 10%;
+  box-sizing: border-box;
+}
+
+.projects-section h2 {
+  text-align: center;
+  margin-bottom: 45px;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-secondary)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.projects-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 26px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 35px rgba(190, 70, 170, 0.15);
+}
+
+.project-image {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--accent-rgba), 0.18),
+    rgba(var(--accent-secondary-rgba), 0.18)
+  );
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.project-content {
+  padding: 22px;
+}
+
+.project-content h3 {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: 1.4rem;
+}
+
+.project-description {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(var(--accent-rgba), 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgba), 0.25);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .projects-section {
+    padding: 60px 6%;
+  }
+
+  .projects-container {
+    grid-template-columns: 1fr;
+  }
+
+  .project-image {
+    height: 130px;
+  }
+}

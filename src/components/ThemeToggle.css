@@ -1,0 +1,20 @@
+.theme-button {
+  background: rgba(var(--accent-rgba), 0.12);
+  border: 1px solid rgba(var(--accent-rgba), 0.25);
+  color: var(--accent);
+  padding: 8px 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.theme-button:hover {
+  background: rgba(var(--accent-rgba), 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 15px rgba(var(--accent-rgba), 0.3);
+}

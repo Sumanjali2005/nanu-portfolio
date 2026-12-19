@@ -1,0 +1,8 @@
+.footer {
+  background: linear-gradient(to top, var(--surface-strong), var(--surface));
+  color: var(--text);
+  padding: 30px;
+  text-align: center;
+  margin-top: 50px;
+  border-top: 1px solid rgba(var(--accent-rgba), 0.25);
+}
